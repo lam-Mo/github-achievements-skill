@@ -1,0 +1,29 @@
+{
+  "name": "github-achievements-skill",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "An Agent Skill that audits GitHub achievements and builds an honest plan to earn them.",
+  "license": "MIT",
+  "author": "lam-Mo",
+  "homepage": "https://github.com/lam-Mo/github-achievements-skill",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lam-Mo/github-achievements-skill.git"
+  },
+  "keywords": [
+    "github",
+    "achievements",
+    "agent-skills",
+    "claude-code",
+    "starstruck",
+    "pull-shark"
+  ],
+  "scripts": {
+    "audit": "node scripts/audit.mjs",
+    "check": "node --check scripts/audit.mjs && node --check plugins/github-achievements/skills/github-achievements/scripts/audit.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

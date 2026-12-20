@@ -1,0 +1,16 @@
+{
+  "name": "github-achievements",
+  "description": "Honest GitHub achievements coaching for AI agents: audit your profile, see real progress, and earn achievements with genuine contributions.",
+  "owner": {
+    "name": "lam-Mo",
+    "url": "https://github.com/lam-Mo"
+  },
+  "plugins": [
+    {
+      "name": "github-achievements",
+      "source": "./plugins/github-achievements",
+      "description": "An Agent Skill that audits your GitHub achievements and builds an honest 30-day plan to earn more. No fake stars, no spam.",
+      "version": "1.0.0"
+    }
+  ]
+}

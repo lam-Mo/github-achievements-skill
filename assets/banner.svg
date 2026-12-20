@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420" role="img" aria-labelledby="title desc">
+  <title id="title">GitHub Achievements Skill</title>
+  <desc id="desc">An agent skill that audits GitHub achievements and builds an honest plan to earn them.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="0.55" stop-color="#111827"/>
+      <stop offset="1" stop-color="#0b1220"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="0.15" cy="0.1" r="0.7">
+      <stop offset="0" stop-color="#7c3aed" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#7c3aed" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.9" cy="0.85" r="0.65">
+      <stop offset="0" stop-color="#22c55e" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#22c55e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a78bfa"/>
+      <stop offset="0.5" stop-color="#60a5fa"/>
+      <stop offset="1" stop-color="#34d399"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#94a3b8" stroke-opacity="0.10" stroke-width="1"/>
+    </pattern>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="420" rx="24" fill="url(#bg)"/>
+  <rect width="1280" height="420" rx="24" fill="url(#grid)"/>
+  <rect width="1280" height="420" rx="24" fill="url(#glow1)"/>
+  <rect width="1280" height="420" rx="24" fill="url(#glow2)"/>
+  <rect x="1" y="1" width="1278" height="418" rx="23" fill="none" stroke="#ffffff" stroke-opacity="0.08"/>
+
+  <!-- badge cluster -->
+  <g transform="translate(1010 210)" opacity="0.95">
+    <circle cx="0" cy="0" r="118" fill="#7c3aed" fill-opacity="0.18" filter="url(#soft)"/>
+    <circle cx="0" cy="0" r="104" fill="#0f172a" stroke="url(#accent)" stroke-width="3"/>
+    <circle cx="0" cy="0" r="84" fill="#111827" stroke="#ffffff" stroke-opacity="0.08"/>
+    <path d="M0 -46 L13 -14 L47 -14 L20 7 L30 41 L0 21 L-30 41 L-20 7 L-47 -14 L-13 -14 Z" fill="url(#accent)"/>
+    <circle cx="-108" cy="-58" r="42" fill="#0f172a" stroke="#f59e0b" stroke-width="3"/>
+    <text x="-108" y="-47" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="34" font-weight="800" fill="#fbbf24">x4</text>
+    <circle cx="106" cy="70" r="42" fill="#0f172a" stroke="#34d399" stroke-width="3"/>
+    <text x="106" y="81" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="30" font-weight="800" fill="#34d399">PR</text>
+  </g>
+
+  <!-- copy -->
+  <g font-family="Segoe UI, Inter, Arial, sans-serif">
+    <rect x="80" y="70" width="292" height="38" rx="19" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.10"/>
+    <circle cx="102" cy="89" r="5" fill="#34d399"/>
+    <text x="118" y="95" font-size="15" font-weight="700" letter-spacing="2" fill="#cbd5e1">AGENT SKILL · SKILL.md</text>
+
+    <text x="80" y="188" font-size="64" font-weight="800" fill="#f8fafc">GitHub Achievements</text>
+    <text x="80" y="258" font-size="64" font-weight="800" fill="url(#accent)">Skill</text>
+
+    <text x="82" y="308" font-size="22" fill="#94a3b8">Audit your profile. Build a real plan. Earn it honestly.</text>
+
+    <g font-size="15" fill="#cbd5e1">
+      <text x="82" y="362">Claude Code</text>
+      <text x="190" y="362" fill="#475569">·</text>
+      <text x="206" y="362">Cursor</text>
+      <text x="274" y="362" fill="#475569">·</text>
+      <text x="290" y="362">Codex</text>
+      <text x="350" y="362" fill="#475569">·</text>
+      <text x="366" y="362">Gemini CLI</text>
+      <text x="462" y="362" fill="#475569">·</text>
+      <text x="478" y="362">any agent that reads SKILL.md</text>
+    </g>
+  </g>
+</svg>
