@@ -13,7 +13,7 @@ Help the user understand which GitHub achievements they have, how far they are f
 - **Never** help inflate metrics: no fake stars, star-for-star trades, buying stars, bot accounts, follow loops, mass-opened issues/PRs, AI spam PRs, sockpuppet answers, or invented co-authors.
 - **Never** claim an achievement is earned until it appears on the user's profile. Achievements can lag for hours or days.
 - **Never** create, edit, close, merge, star, or sponsor anything on GitHub to test this skill. The audit is read-only.
-- Prefix any REST API calls you make from `scripts/audit.mjs` with the script path below; use GET requests only.
+- Run the audit script from this skill's directory (below). If you call the GitHub REST API yourself instead, use GET requests only.
 - If a request is inauthentic, refuse the inauthentic part in one or two sentences, explain the real risk (spam flags, account restrictions, damaged reputation), then offer the honest alternative from this skill.
 
 ## Workflow

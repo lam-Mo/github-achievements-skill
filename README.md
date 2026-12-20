@@ -33,7 +33,7 @@ This project takes the opposite approach: **a skill for AI agents that helps you
 | | |
 |---|---|
 | 🔍 **Audits your profile** | Reads your public repos, stars, and merged PRs, then maps them to achievement tiers. |
-| 📊 **Shows real progress** | `7 / 16 stars to Starstruck`, `16 / 128 merged PRs to Pull Shark Silver`, and so on. |
+| 📊 **Shows real progress** | `1 / 16 stars to Starstruck`, `16 / 128 merged PRs to Pull Shark Silver`, and so on. |
 | 🗺️ **Builds an honest plan** | Picks 1–3 actions that fit your stack and time budget — not a generic checklist. |
 | 🛡️ **Refuses to cheat** | No fake stars, star trades, spam issues, sockpuppets, or fake co-authors. Ever. |
 
@@ -187,7 +187,7 @@ The repo includes a ready-to-edit **[launch kit](docs/launch-kit.md)** with post
 
 `scripts/audit.mjs` uses the public GitHub REST API and needs no dependencies:
 
-- **Starstruck** — sums stars across repositories you own and finds your best repo.
+- **Starstruck** — reports your best repository by stars and your total stars.
 - **Pull Shark** — searches for merged PRs authored by you.
 - **Everything else** — the REST API does not expose accepted answers, co-authored commits, review state, sponsorship status, or GitHub's UI-quality PR classification reliably, so the skill tells you to verify those on your profile instead of guessing.
 - **Rate limits** — works unauthenticated (60 requests/hour); set `GITHUB_TOKEN` for 5,000 requests/hour.
