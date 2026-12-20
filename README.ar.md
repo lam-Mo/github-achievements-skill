@@ -40,7 +40,7 @@
 ### Claude Code (Plugins Marketplace)
 
 ```bash
-/plugin marketplace add lam-Mo/github-achievements-skill
+/plugin marketplace add Iam-Moe/github-achievements-skill
 /plugin install github-achievements@github-achievements
 ```
 
@@ -53,7 +53,7 @@ Audit my GitHub achievements and give me a 30-day honest plan.
 ### أي وكيل ذكاء اصطناعي (نسخ السكيل)
 
 ```bash
-git clone https://github.com/lam-Mo/github-achievements-skill.git
+git clone https://github.com/Iam-Moe/github-achievements-skill.git
 cp -r github-achievements-skill/plugins/github-achievements/skills/github-achievements ~/.claude/skills/
 ```
 
@@ -66,7 +66,7 @@ plugins/github-achievements/skills/github-achievements/SKILL.md
 ### أداة الفحص من الطرفية (بدون وكيل)
 
 ```bash
-git clone https://github.com/lam-Mo/github-achievements-skill.git
+git clone https://github.com/Iam-Moe/github-achievements-skill.git
 cd github-achievements-skill
 node scripts/audit.mjs your-username
 ```
@@ -84,22 +84,23 @@ GITHUB_TOKEN=ghp_xxx node scripts/audit.mjs your-username --json
 ## أمثلة سريعة
 
 ```bash
-node scripts/audit.mjs lam-Mo
-node scripts/audit.mjs lam-Mo --json > audit.json
+node scripts/audit.mjs Iam-Moe
+node scripts/audit.mjs Iam-Moe --json > audit.json
 ```
 
 مثال الناتج:
 
 ```text
-GitHub Achievements Audit — @lam-Mo (bmo)
-Repositories scanned: 6 · Total stars: 2 · Best repo: Bemora.lol (1★)
+GitHub Achievements Audit — @Iam-Moe (bmo)
+https://github.com/Iam-Moe
+Repositories scanned: 7 · Total stars: 2 · Best repo: Bemora.lol (1★)
 
 AUTOMATED PROGRESS
   Starstruck   no tier yet (1 star) · next Default at 16 (15 to go)
   Pull Shark   Default x1 (6 merged PRs) · next Bronze at 16 (10 to go)
 
 MANUAL CHECKS
-  Verify on your profile: https://github.com/lam-Mo?tab=achievements
+  https://github.com/Iam-Moe?tab=achievements
   - Pair Extraordinaire, Galaxy Brain, Quickdraw, YOLO, Public Sponsor, Finishing Touch
   - Heart On Your Sleeve, Open Sourcerer (switched off)
   - Arctic Code Vault, Mars 2020 (retired)
@@ -209,10 +210,10 @@ Heart On Your Sleeve و Open Sourcerer متوقفين، و Arctic Code Vault و 
 
 ## الترخيص
 
-[MIT](LICENSE) © 2026 lam-Mo
+[MIT](LICENSE) © 2026 Iam-Moe
 
 <div align="center">
 
-[![Star History Chart](https://api.star-history.com/svg?repos=lam-Mo/github-achievements-skill&type=Date)](https://star-history.com/#lam-Mo/github-achievements-skill&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=Iam-Moe/github-achievements-skill&type=Date)](https://star-history.com/#Iam-Moe/github-achievements-skill&Date)
 
 </div>

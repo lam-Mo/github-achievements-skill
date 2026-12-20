@@ -46,7 +46,7 @@ The skill works with **Claude Code**, **Cursor**, **Codex**, **Gemini CLI**, and
 ### Claude Code (plugin marketplace)
 
 ```bash
-/plugin marketplace add lam-Mo/github-achievements-skill
+/plugin marketplace add Iam-Moe/github-achievements-skill
 /plugin install github-achievements@github-achievements
 ```
 
@@ -59,7 +59,7 @@ Audit my GitHub achievements and give me a 30-day honest plan.
 ### Any agent (copy the skill)
 
 ```bash
-git clone https://github.com/lam-Mo/github-achievements-skill.git
+git clone https://github.com/Iam-Moe/github-achievements-skill.git
 cp -r github-achievements-skill/plugins/github-achievements/skills/github-achievements ~/.claude/skills/
 ```
 
@@ -72,7 +72,7 @@ plugins/github-achievements/skills/github-achievements/SKILL.md
 ### CLI audit (no agent required)
 
 ```bash
-git clone https://github.com/lam-Mo/github-achievements-skill.git
+git clone https://github.com/Iam-Moe/github-achievements-skill.git
 cd github-achievements-skill
 node scripts/audit.mjs your-username
 ```
@@ -89,28 +89,36 @@ GITHUB_TOKEN=ghp_xxx node scripts/audit.mjs your-username --json
 
 ```bash
 # Human-readable report
-node scripts/audit.mjs lam-Mo
+node scripts/audit.mjs Iam-Moe
 
 # Machine-readable report
-node scripts/audit.mjs lam-Mo --json > audit.json
+node scripts/audit.mjs Iam-Moe --json > audit.json
 ```
 
 Example output:
 
 ```text
-GitHub Achievements Audit — @lam-Mo (bmo)
-Repositories scanned: 6 · Total stars: 2 · Best repo: Bemora.lol (1★)
-Rate limit remaining — search: 10 · core: 60 (public-only, unauthenticated)
+GitHub Achievements Audit — @Iam-Moe (bmo)
+https://github.com/Iam-Moe
+Repositories scanned: 7 · Total stars: 2 · Best repo: Bemora.lol (1★)
+Rate limit remaining — search: 9 · core: 50 (public-only, unauthenticated)
 
 AUTOMATED PROGRESS
   Starstruck   no tier yet (1 star) · next Default at 16 (15 to go)
   Pull Shark   Default x1 (6 merged PRs) · next Bronze at 16 (10 to go)
 
-MANUAL CHECKS
-  Verify on your profile: https://github.com/lam-Mo?tab=achievements
-  - Pair Extraordinaire, Galaxy Brain, Quickdraw, YOLO, Public Sponsor, Finishing Touch
+MANUAL CHECKS (not reliably exposed by the REST API)
+  Verify on your profile:
+  https://github.com/Iam-Moe?tab=achievements
+  - Pair Extraordinaire  co-authored commits on merged PRs
+  - Galaxy Brain         accepted answers in Discussions Q&A
+  - Quickdraw            issue/PR closed within 5 minutes
+  - YOLO                 PR merged without review
+  - Public Sponsor       public GitHub Sponsors payment
+  - Finishing Touch      merged PRs improving GitHub UI quality
   - Heart On Your Sleeve, Open Sourcerer (switched off)
   - Arctic Code Vault, Mars 2020 (retired)
+  - Proxima badges (GitHub staff only)
 ```
 
 > Without `GITHUB_TOKEN`, only public merged PRs are counted. Profiles that count private
@@ -248,10 +256,10 @@ If this helped you earn something honestly, a star is appreciated. If it did not
 
 ## License
 
-[MIT](LICENSE) © 2026 lam-Mo
+[MIT](LICENSE) © 2026 Iam-Moe
 
 <div align="center">
 
-[![Star History Chart](https://api.star-history.com/svg?repos=lam-Mo/github-achievements-skill&type=Date)](https://star-history.com/#lam-Mo/github-achievements-skill&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=Iam-Moe/github-achievements-skill&type=Date)](https://star-history.com/#Iam-Moe/github-achievements-skill&Date)
 
 </div>

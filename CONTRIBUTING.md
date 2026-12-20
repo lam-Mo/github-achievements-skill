@@ -29,15 +29,15 @@ Thanks for helping make this skill more accurate and useful.
 Requirements: Node 18+. No dependencies.
 
 ```bash
-git clone https://github.com/lam-Mo/github-achievements-skill.git
+git clone https://github.com/Iam-Moe/github-achievements-skill.git
 cd github-achievements-skill
 
 # syntax check
 npm run check
 
 # run the audit against a public profile
-node scripts/audit.mjs lam-Mo
-node scripts/audit.mjs lam-Mo --json
+node scripts/audit.mjs Iam-Moe
+node scripts/audit.mjs Iam-Moe --json
 ```
 
 The canonical script lives at:
@@ -57,7 +57,7 @@ When adding or changing an achievement:
 3. README tables: `README.md` and `README.ar.md`.
 4. Skill guidance: `plugins/github-achievements/skills/github-achievements/SKILL.md`.
 5. If it belongs in the manual list: `plugins/github-achievements/skills/github-achievements/scripts/audit.mjs`.
-6. Run `npm run check` and `node scripts/audit.mjs lam-Mo`.
+6. Run `npm run check` and `node scripts/audit.mjs Iam-Moe`.
 
 ## Pull requests
 

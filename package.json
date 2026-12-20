@@ -5,11 +5,11 @@
   "type": "module",
   "description": "An Agent Skill that audits GitHub achievements and builds an honest plan to earn them.",
   "license": "MIT",
-  "author": "lam-Mo",
-  "homepage": "https://github.com/lam-Mo/github-achievements-skill",
+  "author": "Iam-Moe",
+  "homepage": "https://github.com/Iam-Moe/github-achievements-skill",
   "repository": {
     "type": "git",
-    "url": "https://github.com/lam-Mo/github-achievements-skill.git"
+    "url": "https://github.com/Iam-Moe/github-achievements-skill.git"
   },
   "keywords": [
     "github",

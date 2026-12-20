@@ -2,7 +2,7 @@
 
 Ready-to-edit posts for sharing this repo honestly. Do not spam the same text everywhere; adapt it and read each community's rules first.
 
-- **Repo:** `https://github.com/lam-Mo/github-achievements-skill`
+- **Repo:** `https://github.com/Iam-Moe/github-achievements-skill`
 - **One-liner:** An Agent Skill that audits your GitHub achievements and builds an honest plan to earn them — no fake stars, no spam.
 - **Suggested topics:** `github`, `achievements`, `agent-skills`, `claude-code`, `ai-agents`, `productivity`, `developer-tools`, `open-source`
 - **Suggested description:** `An Agent Skill for Claude Code, Cursor, Codex and other AI agents: audit your GitHub achievements and build an honest plan to earn more. No fake stars, no spam.`
@@ -18,14 +18,14 @@ It computes Starstruck and Pull Shark progress from public data, explains the re
 
 Works with Claude Code, Cursor, Codex, Gemini CLI.
 
-https://github.com/lam-Mo/github-achievements-skill
+https://github.com/Iam-Moe/github-achievements-skill
 ```
 
 Thread follow-ups:
 
 ```text
 1/ Install in Claude Code:
-/plugin marketplace add lam-Mo/github-achievements-skill
+/plugin marketplace add Iam-Moe/github-achievements-skill
 /plugin install github-achievements@github-achievements
 
 Or clone and copy the skill folder. The CLI audit needs Node 18+ and no dependencies.
@@ -57,7 +57,7 @@ It is an Agent Skill for Claude Code, Cursor, Codex, Gemini CLI, and other agent
 
 The audit script is zero-dependency Node and runs entirely from public GitHub data.
 
-Open source, MIT: https://github.com/lam-Mo/github-achievements-skill
+Open source, MIT: https://github.com/Iam-Moe/github-achievements-skill
 ```
 
 ---
@@ -75,7 +75,7 @@ I made a small Agent Skills package for Claude Code/Cursor/Codex. It audits a Gi
 
 It also explicitly refuses fake stars, spam PRs, and sockpuppets — the whole point is to earn them honestly.
 
-Repo: https://github.com/lam-Mo/github-achievements-skill
+Repo: https://github.com/Iam-Moe/github-achievements-skill
 
 Feedback on the SKILL.md structure or missing achievements is welcome.
 ```
@@ -96,7 +96,7 @@ No telemetry, MIT licensed. Happy to fix any threshold that's out of date.
 
 ```text
 Title: Show HN: GitHub Achievements Skill – an Agent Skill for honest contributions
-URL: https://github.com/lam-Mo/github-achievements-skill
+URL: https://github.com/Iam-Moe/github-achievements-skill
 
 I built a small Agent Skills package plus a zero-dependency Node CLI that audits a GitHub profile's achievement progress (Starstruck, Pull Shark) and documents the rest. The skill's instructions push an agent toward real fixes, real Q&A answers, and real co-authored work — and explicitly refuse star farming and spam PRs.
 
@@ -130,7 +130,7 @@ Candidate categories:
 Suggested entry format (check the target list's exact style):
 
 ```markdown
-- [github-achievements-skill](https://github.com/lam-Mo/github-achievements-skill) — Agent Skill + zero-dependency CLI that audits GitHub achievements and builds an honest plan to earn more.
+- [github-achievements-skill](https://github.com/Iam-Moe/github-achievements-skill) — Agent Skill + zero-dependency CLI that audits GitHub achievements and builds an honest plan to earn more.
 ```
 
 Do not open more than a few targeted additions, and do not post the link in unrelated issue threads.

@@ -3,11 +3,11 @@
   "description": "Audit a GitHub user's achievements and build an honest, prioritized plan to earn more. Computes Starstruck and Pull Shark progress read-only and coaches the rest without fake stars, spam, or bots.",
   "version": "1.0.0",
   "author": {
-    "name": "lam-Mo",
-    "url": "https://github.com/lam-Mo"
+    "name": "Iam-Moe",
+    "url": "https://github.com/Iam-Moe"
   },
-  "homepage": "https://github.com/lam-Mo/github-achievements-skill",
-  "repository": "https://github.com/lam-Mo/github-achievements-skill",
+  "homepage": "https://github.com/Iam-Moe/github-achievements-skill",
+  "repository": "https://github.com/Iam-Moe/github-achievements-skill",
   "license": "MIT",
   "keywords": [
     "github",
