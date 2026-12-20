@@ -17,81 +17,15 @@
  * review state, or sponsorship totals reliably.
  */
 
-const args = process.argv.slice(2);
-const asJson = args.includes('--json');
-const positional = args.filter((a) => !a.startsWith('--'));
-const username = positional[0] || process.env.GITHUB_USER;
+import { pathToFileURL } from 'node:url';
 
-const TIER_NAMES = ['default', 'bronze', 'silver', 'gold'];
-const THRESHOLDS = {
+export const TIER_NAMES = ['default', 'bronze', 'silver', 'gold'];
+export const THRESHOLDS = {
   starstruck: [16, 128, 512, 4096],
   'pull-shark': [2, 16, 128, 1024],
 };
 
-if (!username) {
-  console.error('Usage: node scripts/audit.mjs <username> [--json]');
-  console.error('Tip: set GITHUB_TOKEN to raise the GitHub API rate limit.');
-  process.exit(1);
-}
-
-const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
-const apiBase = 'https://api.github.com';
-
-function headers() {
-  const h = {
-    Accept: 'application/vnd.github+json',
-    'User-Agent': 'github-achievements-skill/1.0',
-    'X-GitHub-Api-Version': '2022-11-28',
-  };
-  if (token) h.Authorization = `Bearer ${token}`;
-  return h;
-}
-
-async function api(path) {
-  let res;
-  try {
-    res = await fetch(apiBase + path, { headers: headers() });
-  } catch (err) {
-    const e = new Error(`Network error while calling GitHub: ${err.cause?.code || err.message}`);
-    e.network = true;
-    throw e;
-  }
-
-  const remaining = res.headers.get('x-ratelimit-remaining');
-  const reset = res.headers.get('x-ratelimit-reset');
-
-  if (!res.ok) {
-    let detail = '';
-    try {
-      const body = await res.json();
-      detail = body.message || '';
-    } catch {
-      detail = await res.text().catch(() => '');
-    }
-
-    if ((res.status === 403 || res.status === 429) && remaining === '0') {
-      const when = reset ? new Date(Number(reset) * 1000).toISOString() : 'soon';
-      const e = new Error(`GitHub API rate limit exceeded. Resets at ${when}. Set GITHUB_TOKEN to raise the limit.`);
-      e.rateLimited = true;
-      throw e;
-    }
-
-    if (res.status === 404) {
-      const e = new Error(`GitHub user "${username}" was not found.`);
-      e.notFound = true;
-      throw e;
-    }
-
-    throw new Error(`GitHub API ${res.status} for ${path}: ${detail.slice(0, 200)}`);
-  }
-
-  return {
-    data: await res.json(),
-    remaining: remaining === null ? null : Number(remaining),
-  };
-}
-
-function progress(value, thresholds) {
+export function progress(value, thresholds) {
   let idx = -1;
   for (let i = 0; i < thresholds.length; i += 1) {
     if (value >= thresholds[i]) idx = i;
@@ -129,7 +63,7 @@ function unitLabel(value, unit) {
   return unit;
 }
 
-function describe(value, unit, p) {
+export function describe(value, unit, p) {
   const u = unitLabel(value, unit);
   if (!p.tier) {
     return `no tier yet (${value} ${u}) · next Default at ${p.next} (${p.remaining} to go)`;
@@ -140,7 +74,73 @@ function describe(value, unit, p) {
   return `${cap(p.tier)} x${p.tier_multiplier} (${value} ${u}) · next ${cap(TIER_NAMES[TIER_NAMES.indexOf(p.tier) + 1])} at ${p.next} (${p.remaining} to go)`;
 }
 
-async function main() {
+/**
+ * Run a read-only audit for `username` and return the JSON report.
+ * Options exist so the CLI can be tested offline without touching GitHub.
+ */
+export async function runAudit(username, options = {}) {
+  const {
+    asJson = false,
+    token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN,
+    apiBase = 'https://api.github.com',
+    fetchImpl = fetch,
+    log = console.log,
+  } = options;
+
+  function headers() {
+    const h = {
+      Accept: 'application/vnd.github+json',
+      'User-Agent': 'github-achievements-skill/1.0',
+      'X-GitHub-Api-Version': '2022-11-28',
+    };
+    if (token) h.Authorization = `Bearer ${token}`;
+    return h;
+  }
+
+  async function api(path) {
+    let res;
+    try {
+      res = await fetchImpl(apiBase + path, { headers: headers() });
+    } catch (err) {
+      const e = new Error(`Network error while calling GitHub: ${err.cause?.code || err.message}`);
+      e.network = true;
+      throw e;
+    }
+
+    const remaining = res.headers.get('x-ratelimit-remaining');
+    const reset = res.headers.get('x-ratelimit-reset');
+
+    if (!res.ok) {
+      let detail = '';
+      try {
+        const body = await res.json();
+        detail = body.message || '';
+      } catch {
+        detail = await res.text().catch(() => '');
+      }
+
+      if ((res.status === 403 || res.status === 429) && remaining === '0') {
+        const when = reset ? new Date(Number(reset) * 1000).toISOString() : 'soon';
+        const e = new Error(`GitHub API rate limit exceeded. Resets at ${when}. Set GITHUB_TOKEN to raise the limit.`);
+        e.rateLimited = true;
+        throw e;
+      }
+
+      if (res.status === 404) {
+        const e = new Error(`GitHub user "${username}" was not found.`);
+        e.notFound = true;
+        throw e;
+      }
+
+      throw new Error(`GitHub API ${res.status} for ${path}: ${detail.slice(0, 200)}`);
+    }
+
+    return {
+      data: await res.json(),
+      remaining: remaining === null ? null : Number(remaining),
+    };
+  }
+
   const { data: profile, remaining: remainingAfterProfile } = await api(`/users/${encodeURIComponent(username)}`);
 
   const repos = [];
@@ -227,56 +227,86 @@ async function main() {
   };
 
   if (asJson) {
-    console.log(JSON.stringify(report, null, 2));
-    return;
+    log(JSON.stringify(report, null, 2));
+    return report;
   }
 
   const namePart = profile.name ? ` (${profile.name})` : '';
-  console.log(`GitHub Achievements Audit — @${profile.login}${namePart}`);
-  console.log(profile.html_url);
-  console.log(
+  log(`GitHub Achievements Audit — @${profile.login}${namePart}`);
+  log(profile.html_url);
+  log(
     `Repositories scanned: ${owned.length} · Total stars: ${totalStars} · Best repo: ${
       bestRepo ? `${bestRepo.name} (${maxStars}★)` : 'none public'
     }`
   );
   if (remainingAfterSearch !== null) {
-    console.log(
+    log(
       `Rate limit remaining — search: ${remainingAfterSearch} · core: ${remainingAfterProfile}${token ? '' : ' (public-only, unauthenticated)'}`
     );
   }
-  console.log('');
-  console.log('AUTOMATED PROGRESS');
-  console.log(`  Starstruck   ${describe(maxStars, 'stars', starstruck)}`);
-  console.log(`  Pull Shark   ${describe(mergedPRs, 'merged PRs', pullShark)}`);
-  console.log('');
-  console.log('MANUAL CHECKS (not reliably exposed by the REST API)');
-  console.log('  Verify on your profile:');
-  console.log(`  ${profile.html_url}?tab=achievements`);
-  console.log('  - Pair Extraordinaire  co-authored commits on merged PRs');
-  console.log('  - Galaxy Brain         accepted answers in Discussions Q&A');
-  console.log('  - Quickdraw            issue/PR closed within 5 minutes');
-  console.log('  - YOLO                 PR merged without review');
-  console.log('  - Public Sponsor       public GitHub Sponsors payment');
-  console.log('  - Finishing Touch      merged PRs improving GitHub UI quality');
-  console.log('  - Heart On Your Sleeve, Open Sourcerer (switched off)');
-  console.log('  - Arctic Code Vault, Mars 2020 (retired)');
-  console.log('  - Proxima badges (GitHub staff only)');
-  console.log('');
+  log('');
+  log('AUTOMATED PROGRESS');
+  log(`  Starstruck   ${describe(maxStars, 'stars', starstruck)}`);
+  log(`  Pull Shark   ${describe(mergedPRs, 'merged PRs', pullShark)}`);
+  log('');
+  log('MANUAL CHECKS (not reliably exposed by the REST API)');
+  log('  Verify on your profile:');
+  log(`  ${profile.html_url}?tab=achievements`);
+  log('  - Pair Extraordinaire  co-authored commits on merged PRs');
+  log('  - Galaxy Brain         accepted answers in Discussions Q&A');
+  log('  - Quickdraw            issue/PR closed within 5 minutes');
+  log('  - YOLO                 PR merged without review');
+  log('  - Public Sponsor       public GitHub Sponsors payment');
+  log('  - Finishing Touch      merged PRs improving GitHub UI quality');
+  log('  - Heart On Your Sleeve, Open Sourcerer (switched off)');
+  log('  - Arctic Code Vault, Mars 2020 (retired)');
+  log('  - Proxima badges (GitHub staff only)');
+  log('');
   if (!token) {
-    console.log('Note: no GITHUB_TOKEN set — only public merged PRs are counted, so Pull Shark can');
-    console.log('read lower than your profile. Set GITHUB_TOKEN to include private repositories.');
-    console.log('');
+    log('Note: no GITHUB_TOKEN set — only public merged PRs are counted, so Pull Shark can');
+    log('read lower than your profile. Set GITHUB_TOKEN to include private repositories.');
+    log('');
   }
-  console.log('This was a read-only audit. See docs/playbook.md for an honest 30-day plan.');
+  log('This was a read-only audit. See docs/playbook.md for an honest 30-day plan.');
+  return report;
 }
 
-main().catch((err) => {
-  if (err.rateLimited) {
-    console.error(err.message);
-  } else if (err.notFound) {
-    console.error(err.message);
-  } else {
-    console.error(`Audit failed: ${err.message}`);
+export async function main(argv = process.argv.slice(2)) {
+  const asJson = argv.includes('--json');
+  const positional = argv.filter((a) => !a.startsWith('--'));
+  const username = positional[0] || process.env.GITHUB_USER;
+
+  if (!username) {
+    console.error('Usage: node scripts/audit.mjs <username> [--json]');
+    console.error('Tip: set GITHUB_TOKEN to raise the GitHub API rate limit.');
+    process.exit(1);
   }
-  process.exit(1);
-});
+
+  return runAudit(username, { asJson });
+}
+
+export async function cli(argv = process.argv.slice(2)) {
+  try {
+    await main(argv);
+  } catch (err) {
+    if (err.rateLimited || err.notFound) {
+      console.error(err.message);
+    } else {
+      console.error(`Audit failed: ${err.message}`);
+    }
+    process.exit(1);
+  }
+}
+
+function isDirectExecution() {
+  if (!process.argv[1]) return false;
+  try {
+    return import.meta.url === pathToFileURL(process.argv[1]).href;
+  } catch {
+    return false;
+  }
+}
+
+if (isDirectExecution()) {
+  cli();
+}
