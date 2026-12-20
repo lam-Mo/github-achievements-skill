@@ -57,7 +57,7 @@ When adding or changing an achievement:
 3. README tables: `README.md` and `README.ar.md`.
 4. Skill guidance: `plugins/github-achievements/skills/github-achievements/SKILL.md`.
 5. If it belongs in the manual list: `plugins/github-achievements/skills/github-achievements/scripts/audit.mjs`.
-6. Run `npm run check` and `node scripts/audit.mjs lam-Mo`.
+6. Run `npm run check`, `npm test`, and `node scripts/audit.mjs <username>`.
 
 ## Pull requests
 
