@@ -6,6 +6,10 @@ import {
   progress,
   describe,
   runAudit,
+  parseArgs,
+  usage,
+  main,
+  cli,
 } from '../plugins/github-achievements/skills/github-achievements/scripts/audit.mjs';
 
 function jsonResponse(body, { status = 200, headers = {} } = {}) {
@@ -219,4 +223,46 @@ test('runAudit surfaces not-found, rate-limit, HTTP, and network errors clearly'
     runAudit('octocat', { fetchImpl: offline, token: null, log: () => {} }),
     (err) => err.network === true && /ENOTFOUND/.test(err.message)
   );
+});
+
+
+test('parseArgs supports --json/--help/--version and rejects unknown flags', () => {
+  assert.deepEqual(parseArgs(['lam-Mo', '--json']), { asJson: true, help: false, version: false, username: 'lam-Mo' });
+  assert.equal(parseArgs(['--help']).help, true);
+  assert.equal(parseArgs(['-h']).help, true);
+  assert.equal(parseArgs(['--version']).version, true);
+  assert.equal(parseArgs(['-v']).version, true);
+  assert.throws(() => parseArgs(['--nope']), /Unknown option: --nope/);
+});
+
+test('main handles --help and --version without hitting the network', async () => {
+  const logs = [];
+  const errors = [];
+  const exits = [];
+  const log = (m = '') => logs.push(String(m));
+  const error = (m = '') => errors.push(String(m));
+  const exit = (code) => { exits.push(code); };
+  const bomb = async () => { throw new Error('network should not be called'); };
+
+  await main(['--help'], { log, error, exit, version: '9.9.9' });
+  assert.match(logs.join('\n'), /Usage: node scripts\/audit\.mjs/);
+  assert.deepEqual(exits, []);
+
+  logs.length = 0;
+  await main(['--version'], { log, error, exit, version: '9.9.9' });
+  assert.deepEqual(logs, ['9.9.9']);
+
+  logs.length = 0;
+  await main([], { log, error, exit, version: '9.9.9' });
+  assert.match(errors.join('\n'), /Usage: node scripts\/audit\.mjs <username>/);
+  assert.deepEqual(exits, [1]);
+});
+
+test('cli prints usage errors cleanly', async () => {
+  const errors = [];
+  const exits = [];
+  await cli(['--wat'], { error: (m = '') => errors.push(String(m)), log: () => {}, exit: (c) => exits.push(c) });
+  assert.match(errors.join('\n'), /Unknown option: --wat/);
+  assert.match(errors.join('\n'), /Usage: node scripts\/audit\.mjs/);
+  assert.deepEqual(exits, [1]);
 });
