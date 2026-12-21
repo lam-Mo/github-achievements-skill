@@ -271,30 +271,71 @@ export async function runAudit(username, options = {}) {
   return report;
 }
 
-export async function main(argv = process.argv.slice(2)) {
-  const asJson = argv.includes('--json');
-  const positional = argv.filter((a) => !a.startsWith('--'));
-  const username = positional[0] || process.env.GITHUB_USER;
-
-  if (!username) {
-    console.error('Usage: node scripts/audit.mjs <username> [--json]');
-    console.error('Tip: set GITHUB_TOKEN to raise the GitHub API rate limit.');
-    process.exit(1);
-  }
-
-  return runAudit(username, { asJson });
+export function usage() {
+  return [
+    'Usage: node scripts/audit.mjs <username> [--json] [--help] [--version]',
+    '',
+    'Options:',
+    '  --json       Print the full report as JSON',
+    '  --help, -h   Show this help',
+    '  --version    Show version',
+    '',
+    'Environment:',
+    '  GITHUB_TOKEN  Optional. Raises the GitHub API rate limit.',
+  ].join('\n');
 }
 
-export async function cli(argv = process.argv.slice(2)) {
-  try {
-    await main(argv);
-  } catch (err) {
-    if (err.rateLimited || err.notFound) {
-      console.error(err.message);
-    } else {
-      console.error(`Audit failed: ${err.message}`);
+export function parseArgs(argv = process.argv.slice(2)) {
+  const flags = new Set(argv.filter((a) => a.startsWith('-')));
+  const known = new Set(['--json', '--help', '-h', '--version', '-v']);
+  for (const f of flags) {
+    if (!known.has(f)) {
+      const e = new Error(`Unknown option: ${f}\n\n${usage()}`);
+      e.usage = true;
+      throw e;
     }
-    process.exit(1);
+  }
+  return {
+    asJson: flags.has('--json'),
+    help: flags.has('--help') || flags.has('-h'),
+    version: flags.has('--version') || flags.has('-v'),
+    username: argv.find((a) => !a.startsWith('-')) || process.env.GITHUB_USER || '',
+  };
+}
+
+export async function main(argv = process.argv.slice(2), options = {}) {
+  const { version = '1.0.0', log = console.log, error = console.error, exit = (code) => process.exit(code) } = options;
+  const parsed = parseArgs(argv);
+
+  if (parsed.help) {
+    log(usage());
+    return { help: true };
+  }
+  if (parsed.version) {
+    log(version);
+    return { version };
+  }
+  if (!parsed.username) {
+    error('Usage: node scripts/audit.mjs <username> [--json]');
+    error('Tip: set GITHUB_TOKEN to raise the GitHub API rate limit.');
+    exit(1);
+    return { exitCode: 1 };
+  }
+
+  return runAudit(parsed.username, { asJson: parsed.asJson });
+}
+
+export async function cli(argv = process.argv.slice(2), options = {}) {
+  const { log = console.log, error = console.error, exit = (code) => process.exit(code) } = options;
+  try {
+    await main(argv, { ...options, log, error, exit });
+  } catch (err) {
+    if (err.usage || err.rateLimited || err.notFound) {
+      error(err.message);
+    } else {
+      error(`Audit failed: ${err.message}`);
+    }
+    exit(1);
   }
 }
 
